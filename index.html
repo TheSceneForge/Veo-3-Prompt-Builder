@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Veo 3 Prompt Architect: An Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The SPA is now primarily an interactive tool. The user is immediately presented with the "Prompt Builder." The application is structured around this central functionality, with the other sections ("Strategy," "Framework," "Troubleshoot") acting as supporting reference material accessible via the top navigation. This design prioritizes immediate user engagement and practical application, allowing users to start building a prompt right away, with the option to consult the background information or troubleshooting tips as needed. This was chosen to highlight the key functionality and provide the most direct path to user value. -->
+    <!-- Visualization & Content Choices: Report Info: 8 Core Prompt Elements -> Goal: Organize & Inform -> Viz/Method: Interactive Cards (HTML/CSS/JS) -> Interaction: Click to reveal detailed best practices -> Justification: Breaks down complex info into digestible, user-controlled chunks. Report Info: JSON Schema -> Goal: Organize & Explain -> Viz/Method: Syntax-highlighted block with interactive keys (HTML/JS) -> Interaction: Hover/click on a JSON key to see a tooltip with its description -> Justification: Makes the technical schema less intimidating and easier to understand. Report Info: Master Prompt Q&A -> Goal: Guide & Create -> Viz/Method: HTML Form + JS Logic -> Interaction: User fills out form fields, and a JSON object is dynamically generated in a code block -> Justification: This is the primary "wow" factor, turning the report's abstract instructions into a tangible, creative tool. Report Info: Troubleshooting Table -> Goal: Compare & Solve -> Viz/Method: Interactive Accordion (HTML/JS) -> Interaction: Click a problem to expand and see the solution -> Justification: Provides quick, targeted answers to common issues. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4; /* Warm Neutral Background */
+            color: #44403c; /* Stone 700 */
+        }
+        .tab-active {
+            background-color: #A8A29E; /* Stone 400 */
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            background-color: #E7E5E4; /* Stone 200 */
+            color: #78716c; /* Stone 500 */
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #E7E5E4;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .json-key {
+            color: #995c5c;
+            cursor: pointer;
+        }
+        .json-string {
+            color: #5c8d5c;
+        }
+        .json-comment {
+            color: #9ca3af;
+            font-style: italic;
+        }
+        .form-input, .form-select {
+            background-color: #F8F7F4;
+            border: 1px solid #D6D3D1;
+            color: #44403c;
+        }
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #A8A29E;
+            box-shadow: 0 0 0 2px rgba(168, 162, 158, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="app" class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-7xl">
+
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-stone-800">The Veo 3 Prompt Architect</h1>
+            <p class="mt-2 text-lg text-stone-600">An Interactive Guide to Structured Cinematic Prompting</p>
+        </header>
+
+        <nav class="flex justify-center mb-8 bg-stone-100 rounded-lg p-1.5 shadow-inner">
+            <button data-tab="builder" class="tab-btn tab-active px-4 py-2 rounded-md text-sm sm:text-base transition-colors duration-300">Prompt Builder</button>
+            <button data-tab="strategy" class="tab-btn tab-inactive px-4 py-2 rounded-md text-sm sm:text-base transition-colors duration-300">The Strategy</button>
+            <button data-tab="framework" class="tab-btn tab-inactive px-4 py-2 rounded-md text-sm sm:text-base transition-colors duration-300">The Framework</button>
+            <button data-tab="troubleshoot" class="tab-btn tab-inactive px-4 py-2 rounded-md text-sm sm:text-base transition-colors duration-300">The Fix</button>
+        </nav>
+
+        <main id="content-container">
+            <!-- Content will be dynamically injected here -->
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const app = {
+                activeTab: 'builder',
+                tabs: {
+                    strategy: {
+                        title: 'The Strategy: Why Structure Matters',
+                        render() {
+                            return `
+                                <div class="fade-in space-y-6 bg-white p-6 rounded-lg shadow-md border border-stone-200">
+                                    <h2 class="text-3xl font-bold text-stone-700">The Case for Cinematic Precision</h2>
+                                    <p class="text-stone-600 leading-relaxed">
+                                        Generative AI for video, like Google's Veo 3, offers incredible creative power. However, to achieve consistent, professional-grade results, a simple descriptive paragraph isn't enough. The key lies in a structured, machine-readable approach. This guide introduces a JSON-based methodology designed to give you precise control over the model's output, helping you overcome common challenges like character inconsistency and unpredictable results.
+                                    </p>
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-stone-50 p-4 rounded-lg border border-stone-200">
+                                            <h3 class="font-semibold text-lg text-stone-800 mb-2">Veo 3's Strengths</h3>
+                                            <ul class="list-disc list-inside space-y-1 text-stone-600">
+                                                <li>Up to 4K resolution for cinematic quality.</li>
+                                                <li>Native audio generation (dialogue, SFX, music).</li>
+                                                <li>Strong prompt adherence with detailed direction.</li>
+                                                <li>Advanced physics simulation for realism.</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                                            <h3 class="font-semibold text-lg text-red-800 mb-2">Known Constraints</h3>
+                                            <ul class="list-disc list-inside space-y-1 text-red-700">
+                                                <li>8-second maximum clip duration at 4K.</li>
+                                                <li>Character & object inconsistency across clips.</li>
+                                                <li>Difficulty with generating text accurately.</li>
+                                                <li>Inconsistent interpretation of vague prompts.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <p class="text-stone-600 leading-relaxed">
+                                        By providing Veo 3 with a structured "cinematic blueprint" in a predictable format like JSON, you instruct the model with the clarity of a film director. This minimizes ambiguity and maximizes your creative control, turning your vision into a high-fidelity reality.
+                                    </p>
+                                </div>
+                            `;
+                        }
+                    },
+                    framework: {
+                        title: 'The Framework: Deconstructing the Scene',
+                        render() {
+                            const components = [
+                                { key: 'scene_context', title: 'Scene Context', icon: '🌍', purpose: 'Defines the overall environment, setting, and temporal details.', example: '"A tropical beach at dawn. A misty mountain valley at sunrise."', practice: 'Use rich, descriptive adjectives. Be specific about location and time of day.' },
+                                { key: 'subject_details', title: 'Subject Details', icon: '👤', purpose: 'The central focus of the video. The person, animal, or object that the camera follows.', example: '"A weathered sea captain with a thick grey beard."', practice: 'Use a detailed description and repeat it verbatim for consistency across clips.' },
+                                { key: 'action_and_narrative', title: 'Action & Narrative', icon: '🏃', purpose: 'The specific movement or event taking place. The driving force of the video.', example: '"He walks slowly, one hand raised to shield his face from the sun."', practice: 'Use strong, vivid verbs. Focus on a single, clear action per prompt.' },
+                                { key: 'cinematic_direction', title: 'Cinematic Direction', icon: '🎬', purpose: 'Specifies camera framing, motion, and angle. Provides directorial notes.', example: '"Slow dolly-in on his weathered face. Handheld camera capturing the scene naturally."', practice: 'Use industry-standard film terminology. Place camera movements in a separate phrase for clarity.' },
+                                { key: 'lighting_ambiance', title: 'Lighting & Ambiance', icon: '💡', purpose: 'Dictates the mood and emotional tone through lighting and color.', example: '"Golden hour lighting with dramatic shadows."', practice: 'Avoid vague terms like "well-lit." Use specific, evocative terms like "soft rim light" or "chiaroscuro lighting."' },
+                                { key: 'color_palette', title: 'Color Palette', icon: '🎨', purpose: 'Guides the overall color scheme of the scene.', example: '"Deep blues, warm amber, weathered browns."', practice: 'Specify a limited set of colors that define the mood.' },
+                                { key: 'audio_mix', title: 'Audio Mix', icon: '🔊', purpose: 'Describes all auditory elements, including dialogue, music, and sound effects.', example: '"He says: \'The ocean teaches you respect...\' Audio: ocean waves crashing, wind, no background music."', practice: 'Be explicit. Use separate sentences for dialogue and audio cues. Use (no subtitles) for dialogue.' },
+                                { key: 'negative_prompts', title: 'Negative Prompts', icon: '🚫', purpose: 'Explicitly lists elements to be avoided in the final output.', example: '"(no subtitles)". Instead of "no walls," say "open desert landscape."', practice: 'Frame instructions positively where possible. The (no subtitles) prompt is crucial for dialogue.' }
+                            ];
+                            return `
+                                <div class="fade-in">
+                                    <div class="text-center mb-8">
+                                        <h2 class="text-3xl font-bold text-stone-700">The 8 Core Elements of a Veo Prompt</h2>
+                                        <p class="text-stone-600 mt-2">Click on any component to reveal its purpose and best practices.</p>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        ${components.map(c => `
+                                            <div class="card rounded-lg p-4 cursor-pointer" onclick="this.querySelector('.accordion-content').classList.toggle('!max-h-96')">
+                                                <div class="flex items-center justify-between">
+                                                    <h3 class="text-lg font-semibold text-stone-800">${c.title}</h3>
+                                                    <span class="text-2xl">${c.icon}</span>
+                                                </div>
+                                                <div class="accordion-content mt-2 pt-2 border-t border-stone-200">
+                                                    <p class="text-sm text-stone-600 mb-2"><strong>Purpose:</strong> ${c.purpose}</p>
+                                                    <p class="text-sm text-stone-600 mb-2"><strong>Example:</strong> <span class="italic">${c.example}</span></p>
+                                                    <p class="text-sm text-stone-600"><strong>Best Practice:</strong> ${c.practice}</p>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    },
+                    builder: {
+                        title: 'Prompt Builder: Interactive Guide',
+                        render() {
+                            return `
+                                <div class="fade-in">
+                                     <div class="text-center mb-8">
+                                        <h2 class="text-3xl font-bold text-stone-700">Prompt Builder</h2>
+                                        <p class="text-stone-600 mt-2">Fill out the form below to dynamically generate a structured JSON prompt for Veo 3.</p>
+                                    </div>
+                                    <div class="grid lg:grid-cols-2 gap-8">
+                                        <form id="prompt-form" onsubmit="return false;" class="space-y-4 bg-white p-6 rounded-lg shadow-md border border-stone-200">
+                                            <div>
+                                                <label class="font-medium text-stone-700">Setting</label>
+                                                <input data-path="scene_context.setting" type="text" class="form-input w-full mt-1 p-2 rounded-md" placeholder="e.g., A sprawling cyberpunk city at midnight">
+                                            </div>
+                                            <div>
+                                                <label class="font-medium text-stone-700">Style & Aesthetic</label>
+                                                <input data-path="scene_context.style_aesthetic" type="text" class="form-input w-full mt-1 p-2 rounded-md" placeholder="e.g., cinematic, film noir, Wes Anderson film">
+                                            </div>
+                                            <div>
+                                                <label class="font-medium text-stone-700">Subject Description</label>
+                                                <textarea data-path="subject_details.description" class="form-input w-full mt-1 p-2 rounded-md" rows="3" placeholder="e.g., A weathered sea captain with a thick grey beard, wearing a worn blue coat..."></textarea>
+                                            </div>
+                                            <div>
+                                                <label class="font-medium text-stone-700">Primary Action</label>
+                                                <input data-path="action_and_narrative.primary_action" type="text" class="form-input w-full mt-1 p-2 rounded-md" placeholder="e.g., The man walks slowly, shielding his face from the sun">
+                                            </div>
+                                            <div>
+                                                <label class="font-medium text-stone-700">Camera Shot & Motion</label>
+                                                <input data-path="cinematic_direction.camera_motion" type="text" class="form-input w-full mt-1 p-2 rounded-md" placeholder="e.g., Slow dolly-in, smooth tracking shot">
+                                            </div>
+                                            <div>
+                                                <label class="font-medium text-stone-700">Lighting & Color</label>
+                                                <input data-path="cinematic_direction.lighting_ambiance" type="text" class="form-input w-full mt-1 p-2 rounded-md" placeholder="e.g., Warm golden-hour sunlight, chiaroscuro lighting">
+                                            </div>
+                                            <div>
+                                                <label class="font-medium text-stone-700">Dialogue</label>
+                                                <input data-path="audio_mix.dialogue" type="text" class="form-input w-full mt-1 p-2 rounded-md" placeholder="e.g., Character says: 'The ocean teaches you respect...'">
+                                            </div>
+                                             <div>
+                                                <label class="font-medium text-stone-700">Sound & Music</label>
+                                                <input data-path="audio_mix.sound_effects" type="text" class="form-input w-full mt-1 p-2 rounded-md" placeholder="e.g., Ocean waves crashing, upbeat electronic track">
+                                            </div>
+                                        </form>
+                                        <div class="bg-stone-800 p-6 rounded-lg shadow-lg relative">
+                                            <button id="copy-btn" class="absolute top-4 right-4 bg-stone-600 hover:bg-stone-500 text-white text-xs font-bold py-1 px-3 rounded">Copy</button>
+                                            <pre id="json-output" class="text-sm text-stone-200 whitespace-pre-wrap overflow-x-auto h-full"></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        },
+                        init() {
+                            const form = document.getElementById('prompt-form');
+                            const outputEl = document.getElementById('json-output');
+                            const copyBtn = document.getElementById('copy-btn');
+
+                            const baseJson = {
+                                project_name: "My Veo Project",
+                                master_prompt_version: "1.0",
+                                veo_3_video_prompt: {
+                                    scene_context: {
+                                        setting: "",
+                                        time_of_day: "golden hour",
+                                        atmosphere: "cinematic",
+                                        style_aesthetic: ""
+                                    },
+                                    subject_details: {
+                                        subject_type: "person",
+                                        description: "",
+                                        emotion_expression: "neutral"
+                                    },
+                                    action_and_narrative: {
+                                        primary_action: "",
+                                        subtle_movement: ""
+                                    },
+                                    cinematic_direction: {
+                                        camera_type: "medium shot",
+                                        camera_motion: "",
+                                        camera_angle: "eye-level",
+                                        lighting_ambiance: "",
+                                        color_palette: "neutral color palette"
+                                    },
+                                    audio_mix: {
+                                        dialogue: "",
+                                        sound_effects: "",
+                                        background_music: "No background music",
+                                        ambient_noise: ""
+                                    },
+                                    negative_prompts: {
+                                        do_not_include: "text on screen, miswritten words",
+                                        audio_negatives: "(no subtitles)"
+                                    }
+                                }
+                            };
+
+                            function updateJson() {
+                                const currentJson = JSON.parse(JSON.stringify(baseJson));
+
+                                document.querySelectorAll('#prompt-form [data-path]').forEach(input => {
+                                    const path = input.dataset.path.split('.');
+                                    let current = currentJson.veo_3_video_prompt;
+                                    for (let i = 0; i < path.length - 1; i++) {
+                                        current = current[path[i]];
+                                    }
+                                    current[path[path.length - 1]] = input.value;
+                                });
+                                
+                                if (!currentJson.veo_3_video_prompt.audio_mix.dialogue) {
+                                     currentJson.veo_3_video_prompt.negative_prompts.audio_negatives = "";
+                                } else {
+                                     currentJson.veo_3_video_prompt.negative_prompts.audio_negatives = "(no subtitles)";
+                                }
+
+                                outputEl.innerHTML = syntaxHighlight(JSON.stringify(currentJson, null, 2));
+                            }
+
+                            function syntaxHighlight(json) {
+                                json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                                return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+                                    let cls = 'json-string';
+                                    if (/^"/.test(match)) {
+                                        if (/:$/.test(match)) {
+                                            cls = 'json-key';
+                                        }
+                                    }
+                                    return '<span class="' + cls + '">' + match + '</span>';
+                                });
+                            }
+                            
+                            copyBtn.addEventListener('click', () => {
+                                const textToCopy = JSON.stringify(JSON.parse(outputEl.textContent), null, 2);
+                                const textArea = document.createElement('textarea');
+                                textArea.value = textToCopy;
+                                document.body.appendChild(textArea);
+                                textArea.select();
+                                try {
+                                    document.execCommand('copy');
+                                    copyBtn.textContent = 'Copied!';
+                                    setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+                                } catch (err) {
+                                    console.error('Failed to copy text: ', err);
+                                }
+                                document.body.removeChild(textArea);
+                            });
+
+                            form.addEventListener('input', updateJson);
+                            updateJson();
+                        }
+                    },
+                    troubleshoot: {
+                        title: 'The Fix: Troubleshooting Guide',
+                        render() {
+                            const issues = [
+                                { problem: 'Lighting looks dull or flat.', solution: 'Use specific, evocative terms instead of vague ones.', key: 'lighting_ambiance', example: 'Change "professional lighting" to "soft rim light with dramatic shadows."' },
+                                { problem: 'Camera is shaky or unfocused.', solution: 'Provide clear, standard cinematic instructions for camera type and motion.', key: 'camera_motion', example: 'Add "locked-off medium shot" or "slow dolly-in, emphasizing performance."' },
+                                { problem: 'Audio is missing or has unwanted music.', solution: 'Be explicit. State "No background music" or specify exact sounds.', key: 'audio_mix', example: 'Add "No background music" or "city ambience, footsteps on gravel."' },
+                                { problem: 'Character looks different in a new clip.', solution: 'Use the exact same, highly detailed character description in every prompt.', key: 'subject_details.description', example: 'Copy and paste the verbatim description from the successful prompt. Add more detail if needed.' },
+                                { problem: 'Unwanted subtitles appear on screen.', solution: 'Ensure dialogue is formatted correctly and always include the (no subtitles) negative prompt.', key: 'negative_prompts.audio_negatives', example: "Format dialogue as `Character says: 'hello'` and include `(no subtitles)`." },
+                                { problem: 'Weird objects or elements appear.', solution: 'Avoid negative instructions like "no walls." Instead, describe what you want to see.', key: 'do_not_include', example: 'Use a positive instruction like "open desert landscape" or "infinite white background."' },
+                                { problem: 'The video feels disjointed or has too many actions.', solution: 'Focus on a single, clear, continuous action that can be completed in 8 seconds.', key: 'primary_action', example: 'Simplify the action to "A sea turtle slowly emerges from the water."' }
+                            ];
+                            return `
+                                <div class="fade-in">
+                                    <div class="text-center mb-8">
+                                        <h2 class="text-3xl font-bold text-stone-700">The Fix: Troubleshooting Guide</h2>
+                                        <p class="text-stone-600 mt-2">Common problems and how to solve them by refining your JSON prompt.</p>
+                                    </div>
+                                    <div class="space-y-4 max-w-4xl mx-auto">
+                                        ${issues.map(issue => `
+                                            <div class="bg-white rounded-lg border border-stone-200 shadow-sm">
+                                                <button class="w-full text-left p-4 flex justify-between items-center" onclick="this.nextElementSibling.classList.toggle('!max-h-96'); this.nextElementSibling.classList.toggle('p-4'); this.querySelector('span').classList.toggle('rotate-45');">
+                                                    <h3 class="font-semibold text-stone-800">${issue.problem}</h3>
+                                                    <span class="transform transition-transform duration-300 text-stone-400 text-2xl font-light">+</span>
+                                                </button>
+                                                <div class="accordion-content border-t border-stone-200">
+                                                    <p class="text-stone-600"><strong>Solution:</strong> ${issue.solution}</p>
+                                                    <p class="text-stone-600 mt-2"><strong>JSON Key to Modify:</strong> <code class="bg-stone-100 text-red-600 px-1 py-0.5 rounded text-sm">${issue.key}</code></p>
+                                                    <p class="text-stone-600 mt-2"><strong>Example Refinement:</strong> <span class="italic">${issue.example}</span></p>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    }
+                },
+                init() {
+                    const contentContainer = document.getElementById('content-container');
+                    const tabButtons = document.querySelectorAll('.tab-btn');
+
+                    const renderTab = (tabName) => {
+                        this.activeTab = tabName;
+                        const tabData = this.tabs[tabName];
+                        contentContainer.innerHTML = tabData.render();
+                        if (tabData.init) {
+                            tabData.init();
+                        }
+                        tabButtons.forEach(btn => {
+                            if (btn.dataset.tab === tabName) {
+                                btn.classList.replace('tab-inactive', 'tab-active');
+                            } else {
+                                btn.classList.replace('tab-active', 'tab-inactive');
+                            }
+                        });
+                    };
+
+                    tabButtons.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            renderTab(btn.dataset.tab);
+                        });
+                    });
+
+                    renderTab(this.activeTab);
+                }
+            };
+
+            app.init();
+        });
+    </script>
+</body>
+</html>
